@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">TextEchoApplication</string>
+    <string name="text_input_hint">Type your text</string>
+    <string name="button_label">Submit</string>
+</resources>
