@@ -37,6 +37,7 @@ fun HomeScreen(modifier: Modifier = Modifier, viewModel: TextEchoViewModel?){
 
     var text by remember { mutableStateOf("") }
     val textEchoValidation by viewModel!!.textEchoValidation.observeAsState(null)
+    val isLoading by viewModel.isLoading.observeAsState(false)
 
     Column (modifier
         .fillMaxSize()
@@ -64,12 +65,15 @@ fun HomeScreen(modifier: Modifier = Modifier, viewModel: TextEchoViewModel?){
             ),
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(20.dp)
+                .padding(20.dp),
+            enabled = !isLoading
         )
 
         Button(
             onClick = {
-                viewModel.validateText(text)
+                if (text.isNotEmpty()) {
+                    viewModel.validateText(text)
+                }
             },
             modifier = Modifier
                 .fillMaxWidth()
@@ -84,10 +88,11 @@ fun HomeScreen(modifier: Modifier = Modifier, viewModel: TextEchoViewModel?){
             elevation = ButtonDefaults.buttonElevation(
                 defaultElevation = 6.dp,
                 pressedElevation = 10.dp
-            )
+            ),
+            enabled = text.isNotEmpty()
         ) {
             Text(
-                text = stringResource(R.string.button_label),
+                text = if (isLoading) "Loading..." else stringResource(R.string.button_label),
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold
             )
