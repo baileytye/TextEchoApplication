@@ -28,18 +28,18 @@ fun TextValidationCustomView(
     validation: Boolean
 ){
 
-    var validationText = "The text is invalid"
-    var validationTextColor = Color.Red
-    var validationImageResource = painterResource(id = R.drawable.error_image)
+    val validationText: String
+    val validationTextColor: Color
+    val validationImageResource: androidx.compose.ui.graphics.painter.Painter
 
     if (validation){
-        validationText = "The text is valid"
+        validationText = "The text is valid: ${typedText!!.toUpperCase()}"
         validationTextColor = Color.Blue
         validationImageResource = painterResource(id = R.drawable.success_image)
-    }
-
-    if (typedText == null){
-        validationText = "You must type some text to validate"
+    } else {
+        validationText = "The text is invalid"
+        validationTextColor = Color.Red
+        validationImageResource = painterResource(id = R.drawable.error_image)
     }
 
     Column(modifier
